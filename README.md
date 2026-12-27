@@ -5,7 +5,7 @@
 
 - 发布页：<https://github.com/LiHuaInCh/spc_roleplus/releases/tag/v1.0.0>
 - 直链：<https://github.com/LiHuaInCh/spc_roleplus/releases/download/v1.0.0/spc_roleplus-v1.0.0.zip>
-适配国服《白银之城》(`com.happyelements.silverpalace`) 的 Zygisk 画质模块（原创，作者 lihua）。
+适配国服《白银之城》(`com.happyelements.silverpalace`) 的 Zygisk 画质模块。
 
 基于 Zygisk（KernelSU + Zygisk Next / ReZygisk / Magisk Zygisk），在游戏进程内注入并加载 `roleplus.lua`，提供一套悬浮窗画质调节面板。
 
