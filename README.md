@@ -29,7 +29,7 @@
 ├── classes.dex               内存加载的界面（Java）
 ├── roleplus.lua              Lua 脚本（游戏内注入）
 ├── zygisk/arm64-v8a.so       Zygisk native 模块
-├── spc_roleplus-v1.0.0.zip   打包好的模块 zip
+├── spc_roleplus-v1.0.3.zip   打包好的模块 zip
 └── src/
     ├── main.cpp              Zygisk + Lua hook + JNI 桥
     ├── zygisk.hpp
@@ -39,7 +39,7 @@
 
 ## 安装
 
-1. 刷入 `spc_roleplus-v1.0.0.zip`
+1. 刷入 `spc_roleplus-v1.0.3.zip`
 2. 确认已启用 Zygisk（Zygisk Next / ReZygisk / Magisk 自带 Zygisk）
 3. 启动游戏，屏幕出现「银」悬浮球
 
