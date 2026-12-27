@@ -9,6 +9,15 @@
 
 基于 Zygisk（KernelSU + Zygisk Next / ReZygisk / Magisk Zygisk），在游戏进程内注入并加载 `roleplus.lua`，提供一套悬浮窗画质调节面板。
 
+## 实机截图
+
+![悬浮面板](docs/screenshots/01_panel.jpg)
+
+| 实机画面 | 实机画面 |
+|---|---|
+| ![实机画面](docs/screenshots/02_scene.jpg) | ![实机画面](docs/screenshots/03_scene.jpg) |
+| ![实机画面](docs/screenshots/04_scene.jpg) | ![实机画面](docs/screenshots/05_scene.jpg) |
+
 ## 功能
 
 - **24 项画质 / 色彩参数**：旗舰画质解锁、渲染倍率(50–200%)、贴图清晰度、阴影贴图分辨率、阴影细节等级、阴影可视距离、阴影级联层数、级联过渡宽度、太阳阴影级联、抗锯齿方式、画面锐化、帧率上限(20–145)、场景/植被可视距离、草地密度、纹理各向异性过滤、屏幕空间反射、粒子特效等级、Niagara 特效质量、灯光与泛光、NPC/车流距离、体积云、亮度、对比度、饱和度
