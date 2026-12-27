@@ -9,14 +9,23 @@
 
 基于 Zygisk（KernelSU + Zygisk Next / ReZygisk / Magisk Zygisk），在游戏进程内注入并加载 `roleplus.lua`，提供一套悬浮窗画质调节面板。
 
-## 实机截图
+## 实机对比
+
+### 对比 1（使用模块前 / 后）
+
+| 使用前 | 使用后 |
+|---|---|
+| ![使用前](docs/screenshots/03_scene.jpg) | ![使用后](docs/screenshots/02_scene.jpg) |
+
+### 对比 2（使用模块前 / 后）
+
+| 使用前 | 使用后 |
+|---|---|
+| ![使用前](docs/screenshots/04_scene.jpg) | ![使用后](docs/screenshots/05_scene.jpg) |
+
+### 悬浮面板
 
 ![悬浮面板](docs/screenshots/01_panel.jpg)
-
-| 实机画面 | 实机画面 |
-|---|---|
-| ![实机画面](docs/screenshots/02_scene.jpg) | ![实机画面](docs/screenshots/03_scene.jpg) |
-| ![实机画面](docs/screenshots/04_scene.jpg) | ![实机画面](docs/screenshots/05_scene.jpg) |
 
 ## 功能
 
