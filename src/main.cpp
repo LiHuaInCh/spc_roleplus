@@ -554,9 +554,39 @@ static void spc_exec_console(JNIEnv *env, jclass, jobject activity, jstring cmd)
     if (env->ExceptionCheck()) env->ExceptionClear();
 }
 
+typedef void (*act_result_ft)(JNIEnv *, jobject, jobject, jint, jint, jobject);
+
+// 等 Activity 出现后在 app 进程里用 RegisterNatives 钩 nativeOnActivityResult，
+// 不能在 preAppSpecialize 里调 hookJniNativeMethods（GameActivity 此时还没加载，
+// FindClass 失败留下的 pending exception 会让部分 ART 在 postForkChild 直接 abort）
+static bool g_act_hooked = false;
+
+static void install_activity_result_hook(JNIEnv *env, jobject activity) {
+    if (g_act_hooked || !env || !activity) return;
+    void *h = dlopen("libUnreal.so", RTLD_NOLOAD | RTLD_NOW);
+    if (!h) return; // 等 libUnreal.so 加载后再试
+    act_result_ft orig = (act_result_ft) dlsym(h, "Java_com_epicgames_unreal_GameActivity_nativeOnActivityResult");
+    if (!orig) orig = (act_result_ft) dlsym(RTLD_DEFAULT, "Java_com_epicgames_unreal_GameActivity_nativeOnActivityResult");
+    if (!orig) return;
+    jclass cls = env->GetObjectClass(activity);
+    if (!cls) { if (env->ExceptionCheck()) env->ExceptionClear(); return; }
+    JNINativeMethod hm;
+    hm.name = (char *) "nativeOnActivityResult";
+    hm.signature = (char *) "(Lcom/epicgames/unreal/GameActivity;IILandroid/content/Intent;)V";
+    hm.fnPtr = (void *) spc_native_on_activity_result;
+    if (env->RegisterNatives(cls, &hm, 1) != 0) {
+        LOGE("RegisterNatives nativeOnActivityResult 失败");
+        if (env->ExceptionCheck()) env->ExceptionClear();
+        return;
+    }
+    g_orig_act_result = orig;
+    g_act_hooked = true;
+    LOGI("nativeOnActivityResult 钩子已安装（post-load）");
+}
+
 // 拦截 SAF 选文件的结果：requestCode=0x5350 时把 Uri 交给 Java 的 onImportPicked
-extern "C" void spc_native_on_activity_result(JNIEnv *env, jobject thiz, jobject activity,
-                                                jint req, jint res, jobject intent) {
+static void spc_native_on_activity_result(JNIEnv *env, jobject thiz, jobject activity,
+                                           jint req, jint res, jobject intent) {
     if (req == 0x5350 || req == 0x5351) {
         if (intent && g_main_cls) {
             jclass ic = env->GetObjectClass(intent);
@@ -598,6 +628,7 @@ static void *worker(void *) {
     for (int i = 0; i < 900; i++) {
         jobject act = find_activity(env);
         if (act) {
+            install_activity_result_hook(env, act);
             if (start_java(env, act)) break;
         }
         usleep(200 * 1000);
@@ -635,16 +666,6 @@ public:
         if (!g_is_target) {
             api->setOption(zygisk::Option::DLCLOSE_MODULE_LIBRARY);
             return;
-        }
-        // 钩住 GameActivity.nativeOnActivityResult（用于接收 SAF 选文件结果）
-        {
-            JNINativeMethod hm;
-            hm.name = (char *) "nativeOnActivityResult";
-            hm.signature = (char *) "(Lcom/epicgames/unreal/GameActivity;IILandroid/content/Intent;)V";
-            hm.fnPtr = (void *) spc_native_on_activity_result;
-            api->hookJniNativeMethods(env, "com/epicgames/unreal/GameActivity", &hm, 1);
-            g_orig_act_result = (void (*)(JNIEnv *, jobject, jobject, jint, jint, jobject)) hm.fnPtr;
-            if (!g_orig_act_result) LOGE("hook nativeOnActivityResult 失败");
         }
         // 以 zygote 权限读取类 dex，fork 后的子进程直接可用
         int fd = open(DEX_PATH, O_RDONLY);
