@@ -3,9 +3,9 @@
 
 ## 下载
 
-- 发布页：<https://github.com/LiHuaInCh/spc_roleplus/releases/tag/v1.0.1>
-- 直链：<https://github.com/LiHuaInCh/spc_roleplus/releases/download/v1.0.1/spc_roleplus-v1.0.1.zip>
-适配国服《白银之城》(`com.happyelements.silverpalace`) 的 Zygisk 画质模块。
+- 发布页：<https://github.com/LiHuaInCh/spc_roleplus/releases/tag/v1.0.2>
+- 直链：<https://github.com/LiHuaInCh/spc_roleplus/releases/download/v1.0.2/spc_roleplus-v1.0.2.zip>
+适配国服《白银之城》(`com.happyelements.silverpalace`) 的 Zygisk 画质模块（原创，作者 lihua）。
 
 基于 Zygisk（KernelSU + Zygisk Next / ReZygisk / Magisk Zygisk），在游戏进程内注入并加载 `roleplus.lua`，提供一套悬浮窗画质调节面板。
 
@@ -62,6 +62,8 @@
 - Lua 语法检查：`luac5.4 -p src/lua/roleplus.lua`
 
 ## 更新记录
+
+- v1.0.2：修复部分机型（如魅族 Flyme / Android 16）进游戏即闪退：去掉 preAppSpecialize 里对 GameActivity 的 hookJniNativeMethods（会留下 NoClassDefFoundError pending exception 导致 ART postForkChild abort），改为等 Activity 出现后 dlsym 原函数 + RegisterNatives 挂钩
 
 - v1.0.1：分辨率护栏改为 `spc_status.txt` 存在（引擎就绪）后才触发，修复部分设备进游戏闪退；版本号 versionCode 2
 
